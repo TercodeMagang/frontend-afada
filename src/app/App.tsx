@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+﻿import { useState, useEffect, useRef } from "react"
 import { motion } from "motion/react"
 import {
   Heart, Menu, X, Smartphone, Globe, Music, Users, MapPin,
@@ -1590,11 +1590,17 @@ function CheckoutPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-secondary font-sans">
       <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <button onClick={() => setPage("landing")} className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-primary fill-primary/25" />
-            <span className="font-serif text-lg font-semibold italic">Invito</span>
-          </button>
+        <div className="relative max-w-5xl mx-auto px-6 min-h-14 flex flex-wrap items-center justify-between gap-y-2 py-2">
+          <button onClick={() => setPage("landing")} className="inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
+      <div className="hidden lg:flex items-center justify-center gap-2 text-[11px] absolute left-1/2 -translate-x-1/2">
+        <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-[10px]">1</div>Pilih Paket</div>
+        <div className="w-8 h-px bg-border" />
+        <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[10px]">2</div>Isi Data</div>
+        <div className="w-8 h-px bg-border" />
+        <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[10px]">3</div>Metode Bayar</div>
+        <div className="w-8 h-px bg-border" />
+        <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[10px]">4</div>Konfirmasi</div>
+      </div>
           <div className="flex items-center gap-4 text-xs">
             <span className="text-muted-foreground">Sudah punya akun?</span>
             <button onClick={() => setPage("login")} className="text-primary font-medium hover:underline">Masuk</button>
@@ -1602,7 +1608,7 @@ function CheckoutPage({ setPage }: { setPage: (p: Page) => void }) {
         </div>
       </header>
 
-      <div className="max-w-5xl mx-auto px-6 py-6">
+      <div className="max-w-5xl mx-auto px-6 py-6 lg:hidden">
         <div className="flex items-center justify-center gap-2 text-[11px] mb-6">
           <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-[10px]">1</div>Pilih Paket</div>
           <div className="w-8 h-px bg-border" />
@@ -1613,7 +1619,6 @@ function CheckoutPage({ setPage }: { setPage: (p: Page) => void }) {
           <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[10px]">4</div>Konfirmasi</div>
         </div>
       </div>
-
       <div className="max-w-5xl mx-auto px-6 py-4">
         <div className="mb-6">
           <h1 className="font-serif text-3xl font-semibold mb-1">Pilih Paket & Checkout</h1>
@@ -1722,19 +1727,16 @@ function PaymentMethodPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-secondary font-sans">
       <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <button onClick={() => setPage("landing")} className="flex items-center gap-2">
-            <Heart className="w-4 h-4 text-primary fill-primary/20" />
-            <span className="font-serif text-lg font-semibold italic">Invito</span>
-          </button>
-          <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
+        <div className="relative max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+          <button onClick={() => setPage("landing")} className="inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
+          <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground absolute left-1/2 -translate-x-1/2">
             <div className="flex items-center gap-1.5 text-muted-foreground"><div className="w-5 h-5 bg-green-500 text-white rounded-full flex items-center justify-center"><Check className="w-3 h-3" /></div>Pilih Paket</div>
             <div className="w-8 h-px bg-border" />
             <div className="flex items-center gap-1.5 text-primary font-medium"><div className="w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-[10px]">2</div>Metode Bayar</div>
             <div className="w-8 h-px bg-border" />
             <div className="flex items-center gap-1.5"><div className="w-5 h-5 bg-muted rounded-full flex items-center justify-center text-[10px]">3</div>Konfirmasi</div>
           </div>
-          <button onClick={() => setPage("checkout")} className="text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"><ChevronRight className="w-3.5 h-3.5 rotate-180" />Kembali</button>
+
         </div>
       </header>
       <div className="max-w-5xl mx-auto px-6 py-10">
@@ -1857,11 +1859,8 @@ function PaymentWaitingPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-secondary font-sans">
       <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
-          <button onClick={() => setPage("landing")} className="flex items-center gap-2">
-            <Heart className="w-4 h-4 text-primary fill-primary/20" />
-            <span className="font-serif text-lg font-semibold italic">Invito</span>
-          </button>
+        <div className="max-w-3xl mx-auto px-6 min-h-14 flex flex-wrap items-center justify-between gap-2 py-2">
+          <button onClick={() => setPage("landing")} className="inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
           <div className="flex items-center gap-2 text-xs">
             <div className="flex items-center gap-1.5 bg-yellow-50 text-yellow-600 border border-yellow-200 px-3 py-1 rounded-full">
               <Clock className="w-3 h-3" /> Menunggu Pembayaran
@@ -2255,7 +2254,7 @@ function TemplatesPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-4 text-center">Pilihan Tema Kami</h1>
         <p className="text-muted-foreground mb-12 text-center">Ratusan tema elegan siap digunakan.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -2295,7 +2294,7 @@ function FeaturesPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-4 text-center">Fitur Lengkap</h1>
         <div className="grid sm:grid-cols-2 gap-4 mt-12">
           {["Custom Domain", "RSVP & Ucapan", "Amplop Digital", "Galeri Foto", "Musik Latar", "Google Maps", "QR Code Check-In", "Live Streaming"].map((f, i) => (
@@ -2313,7 +2312,7 @@ function PricingPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-4">Pilih Paket Anda</h1>
         <p className="text-muted-foreground mb-8">Lihat detail harga dan fitur lengkap di halaman checkout.</p>
         <button onClick={() => setPage("checkout")} className="px-6 py-3 bg-primary text-primary-foreground rounded-full">Lihat Paket</button>
@@ -2326,7 +2325,7 @@ function AboutPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-6">Tentang Kami</h1>
         <p className="text-muted-foreground leading-relaxed">Invito adalah platform undangan digital pernikahan #1 di Indonesia. Kami membantu ribuan pasangan mewujudkan undangan impian mereka dengan mudah, cepat, dan elegan.</p>
       </div>
@@ -2338,7 +2337,7 @@ function FAQPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-6">Pertanyaan Umum</h1>
         <div className="space-y-4">
           <div className="p-4 bg-card rounded-xl">
@@ -2363,7 +2362,7 @@ function ContactPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-6">Hubungi Kami</h1>
         <p className="text-muted-foreground mb-2">Email: support@invito.id</p>
         <p className="text-muted-foreground mb-2">WhatsApp: 0812-3456-7890</p>
@@ -2377,7 +2376,7 @@ function TermsPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-6">Syarat & Ketentuan</h1>
         <p className="text-muted-foreground leading-relaxed">Dengan menggunakan Invito, Anda menyetujui syarat dan ketentuan yang berlaku. Pembayaran bersifat non-refundable setelah undangan diterbitkan.</p>
       </div>
@@ -2389,7 +2388,7 @@ function PrivacyPage({ setPage }: { setPage: (p: Page) => void }) {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-6 py-20">
-        <button onClick={() => setPage("landing")} className="text-sm text-muted-foreground mb-8">← Kembali ke Beranda</button>
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-6">Kebijakan Privasi</h1>
         <p className="text-muted-foreground leading-relaxed">Privasi Anda sangat penting bagi kami. Kami tidak akan membagikan data pribadi Anda ke pihak ketiga tanpa izin.</p>
       </div>
@@ -2933,120 +2932,89 @@ function InvitationEditorPage({ setPage }: { setPage: (p: Page) => void }) {
   )
 }
 
-/// ─── HISTORY PAGE ─────────────────────────────────────────────────────────────
+// ── HISTORY PAGE (FIXED) ─────────────────────────────────────────────────────
 function HistoryPage({ setPage }: { setPage: (p: Page) => void }) {
   const [txFilter, setTxFilter] = useState("Semua")
-  const [invitations, setInvitations] = useState<any[]>([])
+  const [transactions, setTransactions] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-
-  // Load data dari localStorage
+  // ✅ Ambil data REAL dari Backend
   useEffect(() => {
-    const loadInvitations = () => {
-      const allInvitations = JSON.parse(localStorage.getItem('user_invitations') || '[]')
-
-      // Hanya ambil data dari localStorage, jangan buat default
-      setInvitations(allInvitations)
-      setLoading(false)
+    const fetchTransactions = async () => {
+      try {
+        const userStr = localStorage.getItem("invito_user")
+        if (!userStr) {
+          setLoading(false)
+          return
+        }
+        const user = JSON.parse(userStr)
+        // ✅ FIX: URL endpoint yang benar (tanpa /data)
+        const res = await fetch(`http://localhost:5000/api/transactions?user_id=${user.id}`)
+        const data = await res.json()
+        console.log("Data transaksi dari API:", data) // Debug
+        if (data.success) {
+          setTransactions(data.data || [])
+        }
+      } catch (err) {
+        console.error("Gagal memuat riwayat:", err)
+      } finally {
+        setLoading(false)
+      }
     }
-
-    loadInvitations()
-
-    const handleStorageChange = () => {
-      loadInvitations()
-    }
-    window.addEventListener('storage', handleStorageChange)
-    window.addEventListener('invitation-updated', handleStorageChange)
-
-    return () => {
-      window.removeEventListener('storage', handleStorageChange)
-      window.removeEventListener('invitation-updated', handleStorageChange)
-    }
+    fetchTransactions()
   }, [])
-
   // Filter transaksi berdasarkan status
-  const filteredInvitations = invitations.filter(inv => {
+  const filtered = transactions.filter((tx: any) => {
     if (txFilter === "Semua") return true
-    if (txFilter === "Paid") return inv.status === "Paid"
-    if (txFilter === "Pending") return inv.status === "Pending"
-    if (txFilter === "Expired") return inv.status === "Expired"
-    if (txFilter === "Failed") return inv.status === "Failed"
-    return true
+    return tx.status === txFilter
   })
-
   const handleEdit = (invitation: any) => {
     localStorage.setItem('current_invitation', JSON.stringify(invitation))
-    setPage("template-selection")  // ← UBAH dari "invitation-editor" ke "template-selection"
+    setPage("template-selection")
   }
-
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto px-6 py-20">
-        <button
-          onClick={() => setPage("landing")}
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors mb-8 flex items-center gap-1"
-        >
-          <ChevronRight className="w-4 h-4 rotate-180" /> Kembali ke Beranda
-        </button>
-
+        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
         <h1 className="font-serif text-4xl font-semibold mb-2">Riwayat Transaksi</h1>
         <p className="text-muted-foreground mb-8">Lihat semua transaksi dan kelola undangan Anda</p>
-
         {/* Quick Actions */}
         <div className="grid sm:grid-cols-3 gap-4 mb-8">
-          <button
-            onClick={() => setPage("checkout")}
-            className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left"
-          >
+          <button onClick={() => setPage("checkout")} className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left">
             <Plus className="w-8 h-8 text-primary mb-3" />
             <h3 className="font-semibold text-sm mb-1">Buat Undangan Baru</h3>
             <p className="text-xs text-muted-foreground">Mulai dari Rp 99.000</p>
           </button>
-          <button
-            onClick={() => setPage("purchase-history")}
-            className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left"
-          >
+          <button onClick={() => setPage("purchase-history")} className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left">
             <Edit3 className="w-8 h-8 text-primary mb-3" />
             <h3 className="font-semibold text-sm mb-1">Edit Undangan</h3>
             <p className="text-xs text-muted-foreground">Kustomisasi desain</p>
           </button>
-          <button
-            onClick={() => setPage("templates")}
-            className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left"
-          >
+          <button onClick={() => setPage("templates")} className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all text-left">
             <Layout className="w-8 h-8 text-primary mb-3" />
             <h3 className="font-semibold text-sm mb-1">Lihat Template</h3>
             <p className="text-xs text-muted-foreground">Pilih tema baru</p>
           </button>
         </div>
-
         {/* Transaction Table */}
         <div className="bg-card rounded-2xl border border-border overflow-hidden">
           <div className="p-6 border-b border-border">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-semibold text-lg">Riwayat Transaksi</h2>
-                <p className="text-xs text-muted-foreground">{filteredInvitations.length} transaksi total</p>
+                <p className="text-xs text-muted-foreground">{filtered.length} transaksi total</p>
               </div>
               <div className="flex bg-muted rounded-lg overflow-hidden border border-border">
                 {["Semua", "Paid", "Pending", "Expired", "Failed"].map(f => (
-                  <button
-                    key={f}
-                    onClick={() => setTxFilter(f)}
-                    className={`px-3 py-2 text-xs transition-colors ${txFilter === f
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-muted/80"
-                      }`}
-                  >
+                  <button key={f} onClick={() => setTxFilter(f)} className={`px-3 py-2 text-xs transition-colors ${txFilter === f ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/80"}`}>
                     {f}
                   </button>
                 ))}
               </div>
             </div>
           </div>
-
           {loading ? (
             <div className="p-12 text-center text-muted-foreground">Memuat data...</div>
-          ) : filteredInvitations.length === 0 ? (
+          ) : filtered.length === 0 ? (
             <div className="p-12 text-center text-muted-foreground">
               <p>Belum ada transaksi. Silakan buat undangan baru.</p>
             </div>
@@ -3055,57 +3023,28 @@ function HistoryPage({ setPage }: { setPage: (p: Page) => void }) {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">NO. INVOICE</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">TANGGAL</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">PELANGGAN</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">PAKET</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">METODE BAYAR</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">TOTAL</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">STATUS</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">AKSI</th>
+                    {["No. Invoice", "Tanggal", "Pelanggan", "Paket", "Metode Bayar", "Total", "Status", ""].map(h => (
+                      <th key={h} className="px-6 py-4 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide">{h}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredInvitations.map((inv, index) => (
-                    <tr key={inv.id || index} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                      <td className="px-6 py-4 text-sm font-mono text-primary">
-                        {inv.invoiceNumber || `INV-${String(index + 1).padStart(3, '0')}`}
-                      </td>
-                      <td className="px-6 py-4 text-sm text-muted-foreground">
-                        {inv.date || inv.purchaseDate || "-"}
-                      </td>
-                      <td className="px-6 py-4 text-sm font-medium">
-                        {inv.brideName && inv.groomName
-                          ? `${inv.brideName} & ${inv.groomName}`
-                          : inv.coupleName || "-"}
+                  {filtered.map((tx: any, index: number) => (
+                    <tr key={tx.id || index} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                      <td className="px-6 py-4 text-sm font-mono text-primary">{tx.invoice_number}</td>
+                      <td className="px-6 py-4 text-sm text-muted-foreground">{new Date(tx.created_at).toLocaleDateString('id-ID')}</td>
+                      <td className="px-6 py-4 text-sm font-medium">{tx.customer_name}</td>
+                      <td className="px-6 py-4"><span className="text-xs bg-secondary px-2 py-1 rounded-full">{tx.package_name}</span></td>
+                      <td className="px-6 py-4 text-sm text-muted-foreground">{tx.payment_method}</td>
+                      <td className="px-6 py-4 text-sm font-semibold">Rp {Number(tx.total_amount).toLocaleString('id-ID')}</td>
+                      <td className="px-6 py-4">
+                        <span className={`text-xs px-2 py-1 rounded-full ${tx.status === "Paid" ? "bg-green-50 text-green-600" :
+                          tx.status === "Pending" ? "bg-yellow-50 text-yellow-600" :
+                            tx.status === "Expired" ? "bg-gray-100 text-gray-600" : "bg-red-50 text-red-500"
+                          }`}>{tx.status}</span>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="text-xs bg-secondary px-2 py-1 rounded-full">
-                          {inv.package || "Standard"}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 text-sm text-muted-foreground">
-                        {inv.paymentMethod || "BCA Virtual Account"}
-                      </td>
-                      <td className="px-6 py-4 text-sm font-semibold">
-                        {inv.total ? `Rp ${inv.total.toLocaleString('id-ID')}` : "Rp 199.000"}
-                      </td>
-                      <td className="px-6 py-4">
-                        <span className={`text-xs px-2 py-1 rounded-full ${inv.status === "Paid" ? "bg-green-50 text-green-600" :
-                          inv.status === "Pending" ? "bg-yellow-50 text-yellow-600" :
-                            inv.status === "Expired" ? "bg-gray-100 text-gray-600" :
-                              "bg-red-50 text-red-500"
-                          }`}>
-                          {inv.status || "Paid"}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4">
-                        <button
-                          onClick={() => handleEdit(inv)}
-                          className="text-xs text-primary hover:underline"
-                        >
-                          Edit
-                        </button>
+                        <button onClick={() => handleEdit(tx)} className="text-xs text-primary hover:underline">Detail</button>
                       </td>
                     </tr>
                   ))}
@@ -3314,9 +3253,6 @@ export default function App() {
   const handleLogin = (user: { name: string; email: string }) => {
     setCurrentUser(user)
     setIsAuthenticated(true)
-    // ✅ current_invitation TIDAK dihapus: draft checkout guest harus bertahan sampai pembayaran sukses
-    localStorage.removeItem('user_invitations')
-    localStorage.removeItem('editing_invitation')
   }
   // Fungsi saat logout
   const handleLogout = () => {
