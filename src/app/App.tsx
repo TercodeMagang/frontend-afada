@@ -1550,8 +1550,8 @@ function EditorPage({ setPage }: { setPage: (p: Page) => void }) {
 }
 
 // ─── CHECKOUT PAGE ────────────────────────────────────────────────────────────
-function CheckoutPage({ setPage }: { setPage: (p: Page) => void }) {
-  const [selectedPkg, setSelectedPkg] = useState("standard")
+function CheckoutPage({ setPage, initialPackage }: { setPage: (p: Page) => void; initialPackage: string }) {
+  const [selectedPkg, setSelectedPkg] = useState(initialPackage)
   const [form, setForm] = useState({ name: "", email: "", wa: "", bride: "", groom: "", date: "" })
 
   // ✅ LANGKAH C2: muat paket dari database, fallback ke PACKAGES kalau gagal
@@ -2308,15 +2308,76 @@ function FeaturesPage({ setPage }: { setPage: (p: Page) => void }) {
   )
 }
 
-function PricingPage({ setPage }: { setPage: (p: Page) => void }) {
+function PricingPage({ setPage, onChoosePackage }: {
+  setPage: (p: Page) => void
+  onChoosePackage: (packageId: string) => void
+}) {
+  const startingPrice = Math.min(...PACKAGES.map(pkg => pkg.price))
+
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-        <button onClick={() => setPage("landing")} className="fixed top-6 left-6 z-20 inline-flex items-center gap-2.5 rounded-[50px] bg-[#b8956a] px-7 py-3.5 font-[Cormorant_Garamond] text-base font-semibold text-white shadow-none transition-colors hover:bg-[#a07d55] active:bg-[#8a6a45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8956a] focus-visible:ring-offset-2"><span aria-hidden="true">←</span>Kembali ke Beranda</button>
-        <h1 className="font-serif text-4xl font-semibold mb-4">Pilih Paket Anda</h1>
-        <p className="text-muted-foreground mb-8">Lihat detail harga dan fitur lengkap di halaman checkout.</p>
-        <button onClick={() => setPage("checkout")} className="px-6 py-3 bg-primary text-primary-foreground rounded-full">Lihat Paket</button>
-      </div>
+    <div className="min-h-screen bg-secondary font-sans">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center px-6 py-3">
+          <button onClick={() => setPage("landing")} className="inline-flex items-center gap-2.5 rounded-full bg-[#b8956a] px-6 py-3 font-[Cormorant_Garamond] text-base font-semibold text-white transition-colors hover:bg-[#a07d55] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span aria-hidden="true">←</span>Kembali ke Beranda
+          </button>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+            Pilih Paket Yang Sesuai Dengan Kebutuhan Anda
+          </h1>
+          <p className="mt-4 text-sm text-muted-foreground sm:text-base">
+            Mulai dari {fmt(startingPrice)} untuk undangan digital impian Anda.
+          </p>
+        </div>
+
+        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {PACKAGES.map(pkg => (
+            <article
+              key={pkg.id}
+              className={`relative flex h-full flex-col rounded-3xl border-2 bg-card p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8 ${pkg.popular ? "border-primary lg:-translate-y-2" : "border-border"}`}
+            >
+              {pkg.popular && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-[10px] font-semibold tracking-wide text-primary-foreground">
+                  PALING POPULER
+                </span>
+              )}
+
+              <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-full ${pkg.popular ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
+                <Package className="h-5 w-5" />
+              </div>
+              <h2 className="font-serif text-2xl font-semibold">{pkg.name}</h2>
+              <p className="mt-1 min-h-10 text-sm text-muted-foreground">{pkg.subtitle}</p>
+
+              <div className="mt-5">
+                {pkg.originalPrice && (
+                  <p className="text-sm text-muted-foreground line-through">{fmt(pkg.originalPrice)}</p>
+                )}
+                <p className="text-3xl font-semibold tracking-tight text-foreground">{fmt(pkg.price)}</p>
+              </div>
+
+              <ul className="my-7 flex-1 space-y-3">
+                {pkg.features.map(feature => (
+                  <li key={feature} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => onChoosePackage(pkg.id)}
+                className={`w-full rounded-full px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${pkg.popular ? "bg-primary text-primary-foreground hover:bg-primary/90" : "border border-border text-foreground hover:border-primary hover:text-primary"}`}
+              >
+                Pilih Paket {pkg.name}
+              </button>
+            </article>
+          ))}
+        </div>
+      </main>
     </div>
   )
 }
@@ -3231,6 +3292,7 @@ export default function App() {
   }
   const [page, setPage] = useState<Page>(getInitialPage())
   const [authTab, setAuthTab] = useState<AuthTab>("login")
+  const [selectedPackage, setSelectedPackage] = useState("standard")
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [currentUser, setCurrentUser] = useState<{ id?: number; name: string; email: string; role?: string } | null>(null)
   // ✅ LANGKAH 4A-2: pulihkan sesi dari localStorage supaya refresh tidak logout
@@ -3291,13 +3353,13 @@ export default function App() {
       case "template-selection":  // ← TAMBAHKAN INI
         return <TemplateSelectionPage setPage={setPage} />
       case "editor": return <EditorPage setPage={setPage} />
-      case "checkout": return <CheckoutPage setPage={setPage} />
+      case "checkout": return <CheckoutPage setPage={setPage} initialPackage={selectedPackage} />
       case "payment-method": return <PaymentMethodPage setPage={setPage} />
       case "payment-waiting": return <PaymentWaitingPage setPage={setPage} />
       case "payment-success": return <PaymentSuccessPage setPage={setPage} />
       case "payment-failed": return <PaymentFailedPage setPage={setPage} />
       case "templates": return <TemplatesPage setPage={setPage} />
-      case "pricing": return <PricingPage setPage={setPage} />
+      case "pricing": return <PricingPage setPage={setPage} onChoosePackage={(packageId) => { setSelectedPackage(packageId); setPage("checkout") }} />
       case "features": return <FeaturesPage setPage={setPage} />
       case "about": return <AboutPage setPage={setPage} />
       case "faq": return <FAQPage setPage={setPage} />
