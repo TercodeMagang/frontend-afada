@@ -3290,7 +3290,24 @@ export default function App() {
     if (target === "checkout") return "checkout"
     return "landing"
   }
-  const [page, setPage] = useState<Page>(getInitialPage())
+  const [page, setPageState] = useState<Page>(getInitialPage())
+  const pageScrollPositions = useRef<Partial<Record<Page, number>>>({})
+  const previousPage = useRef(page)
+
+  // Keep navigation inside the SPA and restore each page's previous window scroll.
+  const setPage = (nextPage: Page) => {
+    if (nextPage === page) return
+    pageScrollPositions.current[page] = window.scrollY
+    setPageState(nextPage)
+  }
+
+  useEffect(() => {
+    if (previousPage.current === page) return
+
+    const savedPosition = pageScrollPositions.current[page]
+    window.scrollTo({ top: savedPosition ?? 0, behavior: "smooth" })
+    previousPage.current = page
+  }, [page])
   const [authTab, setAuthTab] = useState<AuthTab>("login")
   const [selectedPackage, setSelectedPackage] = useState("standard")
   const [isAuthenticated, setIsAuthenticated] = useState(false)
